@@ -43,26 +43,8 @@ class MyState(BaseModel):
     output: Optional[str] = None
     history: List[str] = []
 
-@tool
-def good_morning_tool(name: str) -> str:
-    """Returns a good morning greeting."""
-    return f"Good morning, {name}!"
-
-# Tool that returns a good night greeting
-@tool
-def good_night_tool(name: str) -> str:
-    """Returns a good night greeting."""
-    return f"Good night, {name}!"
-
-# Tool that searches Wikipedia and returns a short summary
-@tool
-def wikipedia_search(topic: str) -> str:
-    """Searches Wikipedia for a given topic and returns a brief summary."""
-    try:
-        return wikipedia.summary(topic, sentences=2)
-    except Exception as e:
-        return f"Error: {str(e)}"
-
+ 
+ 
 # Node that uses the morning greeting tool and updates history
 def morning_node(state: MyState) -> MyState:
     greeting = good_morning_tool.invoke(state.input)
@@ -81,9 +63,8 @@ def wiki_node(state: MyState) -> MyState:
 
 # Setup the LLM with environment variables
 llm = ChatOpenAI(
-    model=os.getenv("OPENAI_MODEL_NAME", "gpt-4-turbo"),
+    model=os.getenv("OPENAI_MODEL"),
     api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_ENDPOINT"),
     temperature=0
 )
 

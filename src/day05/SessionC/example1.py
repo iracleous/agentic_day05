@@ -1,5 +1,8 @@
 # LangGraph workflow with RE-ENTRANT state and FULL conversation history
 # Manual Example
+# --11--
+
+
 from langgraph.graph import StateGraph, END
 from pydantic import BaseModel
 from langchain_core.tools import tool
@@ -64,11 +67,12 @@ def wiki_node(state: MyState) -> MyState:
 
 # Setup the LLM with environment variables
 llm = ChatOpenAI(
-    model=os.getenv("OPENAI_MODEL_NAME"),
-    api_key=os.getenv("OPENAI_API_KEY"),
-    base_url=os.getenv("OPENAI_ENDPOINT"),
-    temperature=0,
-)
+        model=os.getenv("OPENAI_MODEL"),  
+        api_key=os.getenv("OPENAI_API_KEY"),
+        
+        temperature=0,
+        max_tokens=200
+    )
 
 
 # Node that uses the LLM with FULL CONVERSATION CONTEXT and updates history
